@@ -59,6 +59,9 @@ qa-automation-learning/
 │   ├── pytest.md
 │   └── python-project.md
 │
+├── pages/
+│   ├── __init__.py
+│   └── todo_page.py
 ├── schemas/
 │   ├── __init__.py
 │   └── profile_schema.py                     # JSON Schema for profile responses
@@ -85,6 +88,7 @@ qa-automation-learning/
 │       ├── test_playwright_homepage.py
 │       ├── test_todo_app.py
 │       ├── test_todo_filters.py
+│       ├── test_todo_page_object.py
 │       └── test_ui_config.py
 │
 ├── utils/                                      # Application helper functions
@@ -143,20 +147,20 @@ These guides are updated as new tools and QA Automation concepts are learned.
 
 **Chapter 5 — Playwright Fundamentals**
 
-Progress: 5 of 10 chapter days completed
+Progress: 6 of 10 chapter days completed
 
 Current topics:
 
-- Browser navigation and accessible locators
-- Form and keyboard interactions
-- Locator collections and filtering
-- Custom Playwright fixtures
+- Accessible locators and web-first assertions
+- UI state transitions and filters
+- Reusable Playwright fixtures
 - Browser-context isolation
-- Configurable and protected UI environments
-- UI state transitions
-- Active and completed filters
-- Positive and negative assertions
-- Targeted deletion and non-regression checks
+- Configurable and protected environments
+- Page Object Model fundamentals
+- Centralized locators
+- Reusable business actions
+- Page Object dependency injection
+- Separation between actions and assertions
 
 ---
 

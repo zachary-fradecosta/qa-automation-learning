@@ -657,3 +657,175 @@ This prevents a test from passing when an action accidentally removes too much d
 ## Key takeaway
 
 UI automation should validate coherent business state rather than isolated clicks. Each assertion must target the page, element, control, or collection that actually owns the expected state.
+
+
+## Page Object Model
+
+A Page Object represents a page or a coherent part of an application.
+
+It wraps a Playwright `Page` and provides a higher-level interface based on business actions:
+
+```text
+Test
+  ↓
+Page Object
+  ↓
+Playwright Page
+  ↓
+Web application
+```
+
+Page Objects improve maintainability by centralizing locators and reusable interactions.
+
+## Page Object structure
+
+```python
+from playwright.sync_api import Locator, Page
+
+
+class TodoPage:
+    def __init__(self, page: Page):
+        self.page = page
+        self.todo_input = page.get_by_placeholder(
+            "What needs to be done?"
+        )
+        self.todo_items = page.get_by_test_id("todo-item")
+        self.todo_count = page.get_by_test_id("todo-count")
+```
+
+The constructor receives the Playwright page and creates the reusable locators.
+
+## Business methods
+
+A Page Object method should express a user intention:
+
+```python
+def add_todo(self, text: str) -> None:
+    self.todo_input.fill(text)
+    self.todo_input.press("Enter")
+```
+
+Prefer:
+
+```text
+add_todo()
+complete_todo()
+clear_completed()
+```
+
+over implementation-oriented names such as:
+
+```text
+click_first_button()
+find_element_by_css()
+```
+
+## Returning locators
+
+A method can return a locator so the test can perform its own assertion:
+
+```python
+def get_todo(self, text: str) -> Locator:
+    return self.todo_items.filter(has_text=text)
+```
+
+A method that performs an action can return the affected control:
+
+```python
+def complete_todo(self, text: str) -> Locator:
+    todo = self.get_todo(text)
+    todo_checkbox = todo.get_by_role("checkbox")
+
+    todo_checkbox.check()
+
+    return todo_checkbox
+```
+
+The test can then validate the result:
+
+```python
+todo_checkbox = todo_app.complete_todo("Page Object task")
+expect(todo_checkbox).to_be_checked()
+```
+
+## Separating actions and assertions
+
+For this project:
+
+- Page Objects contain locators and reusable actions;
+- tests contain business expectations and assertions.
+
+Example:
+
+```python
+todo_app.add_todo("Page Object task")
+
+todo = todo_app.get_todo("Page Object task")
+expect(todo).to_be_visible()
+
+todo_checkbox = todo_app.complete_todo("Page Object task")
+expect(todo_checkbox).to_be_checked()
+```
+
+This keeps the scenario and its expected result visible in the test.
+
+## Injecting a Page Object
+
+A Pytest fixture can build the Page Object from an existing prepared page:
+
+```python
+@pytest.fixture
+def todo_app(todo_page: Page):
+    return TodoPage(todo_page)
+```
+
+Fixture dependency chain:
+
+```text
+Playwright page
+      ↓
+todo_page fixture
+      ↓
+todo_app fixture
+      ↓
+UI test
+```
+
+## Encapsulating conditional controls
+
+Some controls only appear after a specific state transition.
+
+They can still be located inside a Page Object method:
+
+```python
+def clear_completed(self) -> None:
+    self.page.get_by_role(
+        "button",
+        name="Clear completed",
+        exact=True,
+    ).click()
+```
+
+The test remains responsible for proving which elements were removed and which elements remain.
+
+## Page Object responsibilities
+
+A Page Object may contain:
+
+- stable locators;
+- reusable interactions;
+- page-specific navigation;
+- methods describing user intentions.
+
+Avoid placing these inside a Page Object:
+
+- Pytest markers;
+- test fixtures;
+- scenario-specific data;
+- complete test scenarios;
+- imports from test modules;
+- every possible assertion.
+
+## Key takeaway
+
+A Page Object centralizes how the application is manipulated while tests retain responsibility for describing the scenario and proving the expected business result.

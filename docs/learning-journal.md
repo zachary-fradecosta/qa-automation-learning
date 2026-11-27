@@ -667,3 +667,24 @@ A robust UI test validates the complete business result of an action. It checks 
 
 ---
 
+### Day 38 — First Playwright Page Object Model
+
+#### What I learned
+
+- Created a dedicated `TodoPage` class.
+- Wrapped a Playwright `Page` inside a Page Object.
+- Centralized TodoMVC locators in one constructor.
+- Created reusable business methods such as `add_todo()`, `get_todo()`, `complete_todo()`, and `clear_completed()`.
+- Returned locators from Page Object methods for test assertions.
+- Separated UI actions from business expectations.
+- Created a `todo_app` fixture that injects the Page Object.
+- Wrote UI tests without direct Playwright locators.
+- Learned why method and variable names must match their functional purpose.
+- Verified that the complete suite still passes after the architectural change.
+
+#### Key takeaway
+
+The Page Object Model provides a reusable business interface over Playwright. Locators and interactions are centralized, while tests remain responsible for expressing scenarios and validating expected behavior.
+
+---
+

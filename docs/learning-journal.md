@@ -688,3 +688,24 @@ The Page Object Model provides a reusable business interface over Playwright. Lo
 
 ---
 
+### Day 39 — Page Object Composition and Test Refactoring
+
+#### What I learned
+
+- Composed Page Object methods from smaller reusable methods.
+- Added `add_todos()` without duplicating form interactions.
+- Centralized checkbox retrieval with `get_todo_checkbox()`.
+- Refactored `complete_todo()` to reuse the checkbox method.
+- Encapsulated filter navigation with `open_filter()`.
+- Migrated existing Active and Completed filter tests to `TodoPage`.
+- Preserved the original business assertions during refactoring.
+- Removed direct Playwright locators from migrated tests.
+- Added coverage for returning from Active to the All filter.
+- Learned to target assertions at the correct abstraction level.
+
+#### Key takeaway
+
+Page Object methods should compose reusable actions and locators. Refactoring is successful only when it reduces technical duplication without hiding the scenario or reducing test coverage.
+
+---
+

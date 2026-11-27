@@ -62,6 +62,7 @@ qa-automation-learning/
 ├── pages/
 │   ├── __init__.py
 │   └── todo_page.py
+│
 ├── schemas/
 │   ├── __init__.py
 │   └── profile_schema.py                     # JSON Schema for profile responses
@@ -147,20 +148,20 @@ These guides are updated as new tools and QA Automation concepts are learned.
 
 **Chapter 5 — Playwright Fundamentals**
 
-Progress: 6 of 10 chapter days completed
+Progress: 7 of 10 chapter days completed
 
 Current topics:
 
 - Accessible locators and web-first assertions
-- UI state transitions and filters
-- Reusable Playwright fixtures
-- Browser-context isolation
+- UI fixtures and browser isolation
 - Configurable and protected environments
+- UI state transitions and filters
 - Page Object Model fundamentals
-- Centralized locators
+- Page Object method composition
+- Dynamic locators
 - Reusable business actions
-- Page Object dependency injection
-- Separation between actions and assertions
+- Incremental test refactoring
+- Separation of actions and assertions
 
 ---
 

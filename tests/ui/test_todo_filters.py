@@ -2,6 +2,7 @@ import re
 
 import pytest
 from playwright.sync_api import Page, expect
+from pages.todo_page import TodoPage
 
 @pytest.mark.ui
 @pytest.mark.regression
@@ -55,40 +56,27 @@ def test_completing_todo_updates_active_counter(todo_page: Page):
 
 @pytest.mark.ui
 @pytest.mark.regression
-def test_active_filter_displays_only_active_todos(todo_page: Page):
-    todo_input = todo_page.get_by_placeholder("What needs to be done?")
+def test_active_filter_displays_only_active_todos(todo_app: TodoPage):
     todos = [
         "Active task",
         "Completed task",
     ]
 
-    for todo in todos:
-        todo_input.fill(todo)
-        todo_input.press("Enter")
+    todo_app.add_todos(todos)
 
     # Complete one of the todos
-    todo_items = todo_page.get_by_test_id("todo-item")
-    todo_to_complete = todo_items.filter(has_text="Completed task")
-    checkbox_to_complete = todo_to_complete.get_by_role("checkbox")
-    checkbox_to_complete.check()
-    expect(checkbox_to_complete).to_be_checked()
+    completed_checkbox = todo_app.complete_todo("Completed task")
+    expect(completed_checkbox).to_be_checked()
 
     # Click the "Active" filter
-    active_filter = todo_page.get_by_role(
-        "link",
-        name="Active",
-        exact=True,
-    )
-    active_filter.click()
-    expect(todo_page).to_have_url(
-        re.compile(r".*#/active$")
-    )
+    todo_app.open_filter("Active")
+    todo_app.page.wait_for_url(re.compile(r".*#/active$"))
 
     # Verify that only the active todo is displayed
-    expect(todo_items).to_have_count(1)
+    expect(todo_app.todo_items).to_have_count(1)
     
-    active_todo_after_filter = todo_page.get_by_test_id("todo-item").filter(has_text="Active task")
-    completed_todo_after_filter = todo_page.get_by_test_id("todo-item").filter(has_text="Completed task")
+    active_todo_after_filter = todo_app.get_todo("Active task")
+    completed_todo_after_filter = todo_app.get_todo("Completed task")
     
     expect(active_todo_after_filter).to_be_visible()
     expect(completed_todo_after_filter).to_have_count(0)
@@ -96,41 +84,30 @@ def test_active_filter_displays_only_active_todos(todo_page: Page):
 
 @pytest.mark.ui
 @pytest.mark.regression
-def test_completed_filter_displays_only_completed_todos(todo_page: Page):
-    todo_input = todo_page.get_by_placeholder("What needs to be done?")
+def test_completed_filter_displays_only_completed_todos(todo_app: TodoPage):
     todos = [
         "Active task",
         "Completed task",
     ]
 
-    for todo in todos:
-        todo_input.fill(todo)
-        todo_input.press("Enter")
+    todo_app.add_todos(todos)
 
     # Complete one of the todos
-    todo_items = todo_page.get_by_test_id("todo-item")
-    todo_to_complete = todo_items.filter(has_text="Completed task")
-    checkbox_to_complete = todo_to_complete.get_by_role("checkbox")
-    checkbox_to_complete.check()
-    expect(checkbox_to_complete).to_be_checked()
+    completed_checkbox = todo_app.complete_todo("Completed task")
+    expect(completed_checkbox).to_be_checked()
 
     # Click the "Completed" filter
-    completed_filter = todo_page.get_by_role(
-        "link",
-        name="Completed",
-        exact=True,
-    )
-    completed_filter.click()
+    todo_app.open_filter("Completed")
 
     # Verify that only the completed todo is displayed
-    expect(todo_page).to_have_url(
+    expect(todo_app.page).to_have_url(
         re.compile(r".*#/completed$")
     )
-    expect(todo_items).to_have_count(1)
+    expect(todo_app.todo_items).to_have_count(1)
 
-    completed_todo_after_filter = todo_items.filter(has_text="Completed task")
-    completed_checkbox_after_filter = (completed_todo_after_filter.get_by_role("checkbox"))
-    active_todo_after_filter = todo_items.filter(has_text="Active task")
+    completed_todo_after_filter = todo_app.get_todo("Completed task")
+    completed_checkbox_after_filter = todo_app.get_todo_checkbox("Completed task")
+    active_todo_after_filter = todo_app.get_todo("Active task")
 
     expect(completed_todo_after_filter).to_be_visible()
     expect(completed_checkbox_after_filter).to_be_checked()
@@ -176,3 +153,33 @@ def test_clear_completed_removes_only_completed_todos(todo_page: Page):
     # Verify the todo count reflects the remaining active todo
     todo_count = todo_page.get_by_test_id("todo-count")
     expect(todo_count).to_have_text("1 item left")
+
+
+@pytest.mark.ui
+@pytest.mark.regression
+def test_all_filter_restores_all_todos(todo_app: TodoPage):
+    todos = [
+        "Active task",
+        "Completed task",
+    ]
+
+    todo_app.add_todos(todos)
+
+    # Complete one of the todos
+    completed_checkbox = todo_app.complete_todo("Completed task")
+    expect(completed_checkbox).to_be_checked()
+
+    # Click the "Active" filter
+    todo_app.open_filter("Active")
+    expect(todo_app.todo_items).to_have_count(1)
+    expect(todo_app.get_todo("Active task")).to_be_visible()
+    expect(todo_app.get_todo("Completed task")).to_have_count(0)
+
+    # Click the "All" filter
+    todo_app.open_filter("All")
+    expect(todo_app.page).to_have_url(re.compile(r".*#/$"))
+    expect(todo_app.todo_items).to_have_count(2)
+    expect(todo_app.get_todo("Active task")).to_be_visible()
+    expect(todo_app.get_todo("Completed task")).to_be_visible()
+    
+    expect(todo_app.get_todo_checkbox("Completed task")).to_be_checked()

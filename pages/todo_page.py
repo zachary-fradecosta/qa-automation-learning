@@ -16,10 +16,20 @@ class TodoPage:
         return self.todo_items.filter(has_text=text)
 
     def complete_todo(self, text: str) -> Locator:
-        todo = self.get_todo(text)
-        todo_checkbox = todo.get_by_role("checkbox")
+        todo_checkbox = self.get_todo_checkbox(text)
         todo_checkbox.check()
         return todo_checkbox
 
     def clear_completed(self) -> None:
         self.page.get_by_role("button", name="Clear completed", exact=True).click()
+
+    def add_todos(self, texts: list[str]) -> None:
+        for text in texts:
+            self.add_todo(text)
+
+    def get_todo_checkbox(self, text: str) -> Locator:
+        todo = self.get_todo(text)
+        return todo.get_by_role("checkbox")
+
+    def open_filter(self, filter_name: str) -> None:
+        self.page.get_by_role("link", name=filter_name, exact=True).click()

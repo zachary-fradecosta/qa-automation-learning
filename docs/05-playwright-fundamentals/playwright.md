@@ -829,3 +829,140 @@ Avoid placing these inside a Page Object:
 ## Key takeaway
 
 A Page Object centralizes how the application is manipulated while tests retain responsibility for describing the scenario and proving the expected business result.
+
+
+## Composing Page Object methods
+
+Page Object methods can reuse other methods instead of duplicating locator and interaction logic.
+
+Example dependency chain:
+
+```text
+complete_todo()
+    ↓
+get_todo_checkbox()
+    ↓
+get_todo()
+    ↓
+todo_items
+```
+
+Implementation:
+
+```python
+def get_todo(self, text: str) -> Locator:
+    return self.todo_items.filter(has_text=text)
+
+def get_todo_checkbox(self, text: str) -> Locator:
+    todo = self.get_todo(text)
+    return todo.get_by_role("checkbox")
+
+def complete_todo(self, text: str) -> Locator:
+    todo_checkbox = self.get_todo_checkbox(text)
+    todo_checkbox.check()
+    return todo_checkbox
+```
+
+If the way a Todo item is located changes, the update remains centralized in `get_todo()`.
+
+## Repeating a simple business action
+
+A Page Object can provide a method that repeats an existing action:
+
+```python
+def add_todos(self, texts: list[str]) -> None:
+    for text in texts:
+        self.add_todo(text)
+```
+
+This is preferable to duplicating `fill()` and `press()` inside several tests.
+
+Avoid creating methods that hide an entire scenario or use test-specific data.
+
+## Encapsulating filters
+
+A generic Page Object method can open an accessible filter:
+
+```python
+def open_filter(self, filter_name: str) -> None:
+    self.page.get_by_role(
+        "link",
+        name=filter_name,
+        exact=True,
+    ).click()
+```
+
+The method performs the action, while the test validates the resulting URL and displayed data.
+
+## Refactoring tests to Page Objects
+
+Before refactoring:
+
+```python
+todo_input.fill("Task")
+todo_input.press("Enter")
+checkbox.check()
+active_filter.click()
+```
+
+After refactoring:
+
+```python
+todo_app.add_todo("Task")
+todo_app.complete_todo("Task")
+todo_app.open_filter("Active")
+```
+
+The assertions should remain visible:
+
+```python
+expect(todo_app.page).to_have_url(
+    re.compile(r".*#/active$")
+)
+expect(todo_app.todo_items).to_have_count(1)
+```
+
+Refactoring must not remove meaningful business assertions.
+
+## Targeting the correct abstraction level
+
+Apply each assertion to the object that owns the expected state:
+
+```text
+Page          → URL
+Collection    → number of items
+Todo item     → presence and visibility
+Checkbox      → completed state
+Counter       → active-item value
+```
+
+Example:
+
+```python
+expect(todo_app.get_todo("Active task")).to_be_visible()
+
+expect(
+    todo_app.get_todo("Completed task")
+).to_have_count(0)
+
+expect(
+    todo_app.get_todo_checkbox("Completed task")
+).to_be_checked()
+```
+
+Avoid replacing a business assertion with an implementation detail such as a CSS class when a user-facing control exposes the same state.
+
+## Preserving coverage during refactoring
+
+A safe refactoring should preserve:
+
+- the scenario being executed;
+- the important business assertions;
+- test independence;
+- the previous test results.
+
+Run both the targeted tests and the complete suite after an architectural refactoring.
+
+## Key takeaway
+
+A maintainable Page Object is composed of small reusable methods. It reduces technical duplication without hiding the scenario or weakening the business assertions in the tests.

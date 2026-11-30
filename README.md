@@ -148,20 +148,20 @@ These guides are updated as new tools and QA Automation concepts are learned.
 
 **Chapter 5 — Playwright Fundamentals**
 
-Progress: 7 of 10 chapter days completed
+Progress: 8 of 10 chapter days completed
 
 Current topics:
 
 - Accessible locators and web-first assertions
 - UI fixtures and browser isolation
 - Configurable and protected environments
-- UI state transitions and filters
-- Page Object Model fundamentals
+- Page Object Model architecture
 - Page Object method composition
-- Dynamic locators
-- Reusable business actions
-- Incremental test refactoring
-- Separation of actions and assertions
+- UI state transitions and filters
+- Failure screenshots
+- Playwright tracing
+- Trace Viewer investigation
+- Application versus test defect classification
 
 ---
 

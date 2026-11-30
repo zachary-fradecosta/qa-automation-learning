@@ -966,3 +966,148 @@ Run both the targeted tests and the complete suite after an architectural refact
 ## Key takeaway
 
 A maintainable Page Object is composed of small reusable methods. It reduces technical duplication without hiding the scenario or weakening the business assertions in the tests.
+
+---
+
+## Debugging Playwright test failures
+
+A failed UI test should provide enough evidence to understand:
+
+- the actions that were executed;
+- the locator used by each action;
+- the visible state of the page;
+- the assertion that failed;
+- relevant console and network activity.
+
+## Headed execution
+
+Run a test with a visible browser:
+
+```powershell
+pytest tests/ui/test_file.py --headed
+```
+
+Slow down Playwright actions for local observation:
+
+```powershell
+pytest tests/ui/test_file.py --headed --slowmo 500
+```
+
+`slowmo` is a debugging tool. It should not be used to make an unstable test pass.
+
+## Automatic failure artifacts
+
+Configure the Playwright Pytest plugin in `pytest.ini`:
+
+```ini
+addopts =
+    --tracing=retain-on-failure
+    --screenshot=only-on-failure
+    --full-page-screenshot
+    --output=test-results
+```
+
+This configuration:
+
+- retains traces only for failed tests;
+- captures screenshots only for failed tests;
+- captures the complete page;
+- stores artifacts under `test-results`.
+
+## Ignoring artifacts in Git
+
+Add this directory to `.gitignore`:
+
+```gitignore
+test-results/
+```
+
+Failure artifacts may contain:
+
+- test data;
+- internal URLs;
+- screenshots of private pages;
+- request and response information;
+- authentication or session information.
+
+They should not be committed to the repository.
+
+## Finding artifacts
+
+Find trace archives:
+
+```powershell
+Get-ChildItem .\test-results -Recurse -Filter "trace.zip"
+```
+
+Find screenshots:
+
+```powershell
+Get-ChildItem .\test-results -Recurse -Filter "*.png"
+```
+
+## Opening Trace Viewer
+
+Open a trace with:
+
+```powershell
+playwright show-trace "PATH_TO_TRACE.ZIP"
+```
+
+If the executable is unavailable:
+
+```powershell
+python -m playwright show-trace "PATH_TO_TRACE.ZIP"
+```
+
+## Trace Viewer investigation areas
+
+Useful sections include:
+
+- `Actions`: executed Playwright operations and locators;
+- `Before` and `After`: DOM state around an action;
+- `Errors`: assertion and action failures;
+- `Source`: corresponding test source line;
+- `Console`: browser and test messages;
+- `Network`: requests, responses, status codes, and timing;
+- `Metadata`: browser, viewport, and test information.
+
+## Screenshot versus trace
+
+A screenshot shows one visual state.
+
+A trace provides a timeline containing actions, locators, snapshots, errors, source code, console output, and network activity.
+
+Screenshots are useful evidence, but traces are generally more effective for diagnosing the sequence that caused a failure.
+
+## Application defect versus test defect
+
+A failing automated test does not automatically prove an application defect.
+
+```text
+Application defect:
+The application behavior differs from a valid business expectation.
+
+Test defect:
+The test data, locator, setup, action, or expected result is incorrect.
+```
+
+Compare the expected behavior with the actual evidence before classifying the failure.
+
+## Diagnostic report template
+
+```text
+Failure:
+Expected:
+Actual:
+Evidence:
+Root cause:
+Classification:
+Resolution:
+```
+
+Keep each field concise and evidence-based.
+
+## Key takeaway
+
+Reliable UI automation does not only detect failures. It also produces enough evidence to classify and diagnose them without immediately reproducing the issue locally.

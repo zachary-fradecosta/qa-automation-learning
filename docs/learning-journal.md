@@ -709,3 +709,25 @@ Page Object methods should compose reusable actions and locators. Refactoring is
 
 ---
 
+### Day 40 — Playwright Failure Artifacts and Debugging
+
+#### What I learned
+
+- Configured screenshots and traces for failed Playwright tests.
+- Used `retain-on-failure` to avoid storing artifacts for successful tests.
+- Stored temporary artifacts in `test-results`.
+- Excluded potentially sensitive artifacts from Git.
+- Created a controlled UI test failure.
+- Opened and inspected a Playwright trace.
+- Reviewed actions, locators, snapshots, source code, errors, and network activity.
+- Used a screenshot to confirm the visible application state.
+- Distinguished an application defect from a test defect.
+- Wrote a concise evidence-based diagnostic report.
+- Removed the temporary diagnostic test after the investigation.
+
+#### Key takeaway
+
+A failed test is only the beginning of the investigation. Screenshots and traces provide the evidence required to understand what happened, classify the failure, and choose the correct resolution.
+
+---
+

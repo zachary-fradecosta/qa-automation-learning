@@ -967,7 +967,6 @@ Run both the targeted tests and the complete suite after an architectural refact
 
 A maintainable Page Object is composed of small reusable methods. It reduces technical duplication without hiding the scenario or weakening the business assertions in the tests.
 
----
 
 ## Debugging Playwright test failures
 
@@ -1111,3 +1110,147 @@ Keep each field concise and evidence-based.
 ## Key takeaway
 
 Reliable UI automation does not only detect failures. It also produces enough evidence to classify and diagnose them without immediately reproducing the issue locally.
+
+
+## Cross-browser testing
+
+Playwright supports several browser engines:
+
+```text
+chromium → Chromium/Blink
+firefox  → Gecko
+webkit   → WebKit
+```
+
+Install additional browser binaries:
+
+```powershell
+python -m playwright install firefox webkit
+```
+
+Run tests on one engine:
+
+```powershell
+pytest -m ui --browser firefox -v
+```
+
+Run a selection on several engines:
+
+```powershell
+pytest -m cross_browser `
+    --browser chromium `
+    --browser firefox `
+    --browser webkit `
+    -v
+```
+
+Specifying `--browser` several times executes each selected test once per browser.
+
+## Cross-browser marker
+
+Register a dedicated marker in `pytest.ini`:
+
+```ini
+markers =
+    cross_browser: critical UI checks intended for multiple browser engines
+```
+
+Apply it only to scenarios that provide meaningful compatibility coverage:
+
+```python
+@pytest.mark.ui
+@pytest.mark.smoke
+@pytest.mark.cross_browser
+def test_critical_flow(...):
+    ...
+```
+
+## Browser name fixture
+
+The Playwright Pytest plugin provides the `browser_name` fixture:
+
+```python
+def test_supported_browser(browser_name: str):
+    assert browser_name in {
+        "chromium",
+        "firefox",
+        "webkit",
+    }
+```
+
+Avoid building completely different scenarios with large browser-specific conditionals. The same business behavior should normally use the same test code.
+
+## Viewport configuration
+
+Configure a viewport for one test:
+
+```python
+@pytest.mark.browser_context_args(
+    viewport={"width": 1440, "height": 900}
+)
+def test_desktop_viewport(todo_app):
+    ...
+```
+
+Example mobile-sized viewport:
+
+```python
+@pytest.mark.browser_context_args(
+    viewport={"width": 390, "height": 844}
+)
+def test_mobile_viewport(todo_app):
+    ...
+```
+
+Verify the configured size:
+
+```python
+assert todo_app.page.viewport_size == {
+    "width": 390,
+    "height": 844,
+}
+```
+
+A smaller viewport does not automatically provide complete mobile-device emulation. It does not necessarily change the user agent, touch support, or device scale factor.
+
+## Cross-browser execution cost
+
+Running every test on every browser can significantly increase:
+
+- execution time;
+- CI resource usage;
+- browser installation time;
+- artifact storage;
+- failure investigation effort.
+
+A practical strategy can be:
+
+```text
+Every commit:
+Critical smoke tests on multiple browsers
+
+Regular regression:
+Larger UI suite on Chromium
+
+Nightly or pre-release:
+Extended UI regression on Chromium, Firefox, and WebKit
+```
+
+The exact strategy should depend on product risk, supported browsers, and available CI resources.
+
+## Page Objects and browser engines
+
+Page Objects should normally remain browser-independent:
+
+```python
+todo_app.add_todo("Cross-browser task")
+todo_checkbox = todo_app.complete_todo(
+    "Cross-browser task"
+)
+```
+
+Avoid placing browser-specific branches inside Page Objects unless they represent a documented and unavoidable compatibility difference.
+
+## Key takeaway
+
+Cross-browser testing should focus on critical user journeys. A small, risk-based browser matrix provides valuable compatibility coverage without multiplying the cost of the entire test suite.

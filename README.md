@@ -82,6 +82,7 @@ qa-automation-learning/
 │   ├── test_user_helpers.py
 │   └── ui/
 │       ├── conftest.py
+│       ├── test_cross_browser.py
 │       ├── test_playwright_homepage.py
 │       ├── test_todo_app.py
 │       ├── test_todo_filters.py
@@ -144,20 +145,20 @@ These guides are updated as new tools and QA Automation concepts are learned.
 
 **Chapter 5 — Playwright Fundamentals**
 
-Progress: 8 of 10 chapter days completed
+Progress: 9 of 10 chapter days completed
 
 Current topics:
 
 - Accessible locators and web-first assertions
 - UI fixtures and browser isolation
-- Configurable and protected environments
+- Protected test environments
 - Page Object Model architecture
-- Page Object method composition
-- UI state transitions and filters
-- Failure screenshots
-- Playwright tracing
-- Trace Viewer investigation
-- Application versus test defect classification
+- UI failure artifacts and Trace Viewer
+- Cross-browser smoke testing
+- Chromium, Firefox, and WebKit
+- Desktop and mobile-sized viewports
+- Browser context configuration
+- Risk-based browser matrices
 
 ---
 

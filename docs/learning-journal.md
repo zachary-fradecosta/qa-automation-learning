@@ -731,3 +731,24 @@ A failed test is only the beginning of the investigation. Screenshots and traces
 
 ---
 
+### Day 41 — Cross-Browser and Viewport Testing
+
+#### What I learned
+
+- Installed Firefox and WebKit for Playwright.
+- Created a dedicated `cross_browser` marker.
+- Used the `browser_name` fixture.
+- Executed one test implementation across Chromium, Firefox, and WebKit.
+- Learned the difference between an action method returning `None` and a method returning a Locator.
+- Configured browser context viewports per test.
+- Tested TodoMVC with desktop and mobile-sized viewports.
+- Reused the same Page Object on every browser engine.
+- Built a small cross-browser smoke matrix.
+- Learned why running the complete suite on every browser can be unnecessarily expensive.
+
+#### Key takeaway
+
+Cross-browser testing should be risk-based. Critical workflows can run on several browser engines while the larger regression suite runs more frequently on one primary engine.
+
+---
+

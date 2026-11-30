@@ -43,10 +43,6 @@ Coming soon
 ```text
 qa-automation-learning/
 │
-├── day_01/                                     # Early Python learning exercises
-├── day_02/
-├── day_03/
-│
 ├── data/
 │   └── users.json                              # Local test data
 │

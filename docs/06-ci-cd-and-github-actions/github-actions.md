@@ -108,3 +108,25 @@ This was not an application defect or test defect.
 `Python and API tests → Playwright UI tests → Workflow success`
 
 
+## Playwright Failure Artifacts
+
+GitHub-hosted runners are temporary. Files created during a job are deleted when the runner is removed unless they are uploaded as artifacts.
+
+Playwright stores traces and failure screenshots in:
+
+`test-results/`
+
+The UI job preserves these files after a test failure with:
+
+```yaml
+- name: Upload Playwright failure artifacts
+  if: failure()
+  uses: actions/upload-artifact@v7
+  with:
+    name: playwright-failure-artifacts
+    path: test-results/
+    retention-days: 7
+    if-no-files-found: ignore
+
+
+

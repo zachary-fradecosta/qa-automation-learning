@@ -835,3 +835,35 @@ A CI failure does not always indicate a defect in the application or test code. 
 
 ---
 
+### Day 45 — Preserving Playwright Failure Artifacts
+
+#### What I learned
+
+- Learned that files created on a GitHub-hosted runner are temporary.
+- Learned the difference between a CI artifact and a dependency cache.
+- Added conditional artifact upload with `actions/upload-artifact`.
+- Used `failure()` to execute an upload step after a failed Playwright test.
+- Configured a seven-day artifact retention period.
+- Prevented missing artifact files from hiding the original CI failure.
+- Created a controlled UI test failure on a dedicated branch.
+- Downloaded and analyzed a Playwright trace generated in CI.
+- Distinguished an `AssertionError` from the QA classification `Test defect`.
+- Corrected the existing Pull Request without creating a new one.
+
+#### Validation
+
+A controlled Playwright failure produced a downloadable GitHub Actions artifact containing the test evidence.
+
+After correcting the assertion:
+
+- the existing Pull Request was updated;
+- the complete CI workflow passed;
+- no failure artifact was generated;
+- no merge conflict was detected.
+
+#### Key takeaway
+
+A CI failure is easier to investigate when its evidence survives the temporary runner. Traces, screenshots, logs, and call details make it possible to classify a failure before attempting to reproduce it locally.
+
+---
+

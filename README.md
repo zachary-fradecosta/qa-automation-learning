@@ -86,6 +86,7 @@ qa-automation-learning/
 │   ├── test_user_helpers.py
 │   └── ui/
 │       ├── conftest.py
+│       ├── test_ci_artifacts.py
 │       ├── test_cross_browser.py
 │       ├── test_playwright_homepage.py
 │       ├── test_todo_app.py
@@ -149,20 +150,22 @@ These guides are updated as new tools and QA Automation concepts are learned.
 
 ### Current Focus
 
-**Chapter 5 — Playwright Fundamentals**
+**Chapter 6 — CI/CD and GitHub Actions**
 
-Status: ✅ Completed
+Status: 🟡 In Progress
 
 Validation:
 
-- 24 UI tests passing
-- 3 browser engines validated
+- 61 Python and API tests passing in CI
+- 24 Playwright UI tests passing in CI
 - 85 project tests passing
-- Final QCM score: 13/15
+- 2 dependent GitHub Actions jobs configured
+- Playwright failure artifacts validated
+- Ubuntu runner version pinned for reproducible execution
 
 Next planned focus:
 
-**Chapter 6 — CI/CD and GitHub Actions**
+**Workflow performance and pull request quality gates**
 
 ---
 

@@ -808,3 +808,30 @@ Continuous Integration provides independent and repeatable evidence that the pro
 
 ---
 
+### Day 44 — Running Playwright Tests in GitHub Actions
+
+#### What I learned
+
+- Separated Python and API tests from Playwright UI tests in the CI workflow.
+- Learned that each GitHub Actions job runs on an independent runner.
+- Installed Chromium and its Linux dependencies inside the UI job.
+- Executed Playwright tests in headless mode with Pytest.
+- Used `needs` to run UI tests only after the non-UI test job succeeds.
+- Learned the difference between installing the Playwright Python package and installing browser binaries.
+- Diagnosed a compatibility issue between an older Playwright version and Ubuntu 26.04.
+- Replaced `ubuntu-latest` with a pinned Ubuntu 24.04 runner for reproducible CI execution.
+
+#### Validation
+
+The complete automated test suite was successfully executed in GitHub Actions:
+
+- Python and API tests passed.
+- Playwright UI tests passed on Chromium.
+- The UI job started only after the non-UI job completed successfully.
+
+#### Key takeaway
+
+A CI failure does not always indicate a defect in the application or test code. Runner operating systems, tool versions, browser binaries, and system dependencies are also part of the test environment. Pinning important environment versions makes CI executions more reproducible.
+
+---
+

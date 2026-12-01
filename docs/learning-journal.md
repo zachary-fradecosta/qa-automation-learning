@@ -781,3 +781,30 @@ Reliable UI automation is not only about reproducing clicks. It requires isolate
 
 ---
 
+### Day 43 — First GitHub Actions CI Workflow
+
+#### What I learned
+
+- Learned the difference between Continuous Integration and Continuous Delivery.
+- Learned how GitHub Actions workflows are structured with events, jobs, runners, and steps.
+- Configured a workflow for pushes and pull requests targeting the main branch.
+- Added support for manual workflow execution.
+- Configured an Ubuntu runner with Python 3.13.
+- Installed project dependencies from `requirements.txt`.
+- Executed non-UI tests automatically with Pytest.
+- Added a job-level timeout to prevent blocked CI executions.
+
+#### Validation
+
+GitHub Actions successfully executed the automated non-UI test suite:
+
+- 61 tests passed.
+- 24 UI tests were deselected.
+- The workflow completed successfully on an Ubuntu runner.
+
+#### Key takeaway
+
+Continuous Integration provides independent and repeatable evidence that the project works outside the developer's local environment. A successful local test execution is useful, but a successful CI execution proves that the project can be rebuilt and validated automatically.
+
+---
+

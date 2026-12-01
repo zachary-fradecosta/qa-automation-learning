@@ -43,6 +43,10 @@ The objective is to understand not only **how** to automate tests, but also **wh
 ```text
 qa-automation-learning/
 │
+├── .github/
+│   └── workflows/
+│       └── python-tests.yml
+│
 ├── data/
 │   └── users.json                              # Local test data
 │
@@ -119,6 +123,7 @@ The `docs/` folder contains practical reference guides for the technologies and 
 - [API Response Validation Guide](docs/03-api-testing-fundamentals/api-response-validation.md)
 - [API Test Architecture Guide](docs/04-api-test-architecture/api-test-architecture.md)
 - [Playwright Fundamentals](docs/05-playwright-fundamentals/playwright.md)
+- [CI/CD and GitHub Actions](docs/06-ci-cd-and-github-actions/github-actions.md) 
 
 These guides are updated as new tools and QA Automation concepts are learned.
 
@@ -133,7 +138,7 @@ These guides are updated as new tools and QA Automation concepts are learned.
 | 3. API Testing Fundamentals | 13–18 | GET, POST, PUT, PATCH, DELETE and response validation | ✅ Completed |
 | 4. API Test Architecture | 19–32 | Sessions, configuration, environments, mocks, error handling, timeouts, filtering, pagination, authentication, JSON Schema and reusable API clients | ✅ Completed |
 | 5. Playwright Fundamentals | 33–42 | Browser automation, locators, actions, assertions and waiting strategies | ✅ Completed |
-| 6. UI Test Architecture | 43–52 | Pytest fixtures, test data, Page Object Model and reusable components | ⏳ Planned |
+| 6. UI Test Architecture | 43–52 | Pytest fixtures, test data, Page Object Model and reusable components | 🟡 In progress |
 | 7. Advanced Playwright | 53–59 | Multiple pages, frames, downloads, uploads, network mocking and cross-browser testing | ⏳ Planned |
 | 8. API and UI Integration | 60–64 | API-based setup, UI verification and end-to-end workflows | ⏳ Planned |
 | 9. Test Reporting | 65–69 | HTML reports, Allure, screenshots, traces and test artifacts | ⏳ Planned |

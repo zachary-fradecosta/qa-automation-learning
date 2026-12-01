@@ -1254,3 +1254,122 @@ Avoid placing browser-specific branches inside Page Objects unless they represen
 ## Key takeaway
 
 Cross-browser testing should focus on critical user journeys. A small, risk-based browser matrix provides valuable compatibility coverage without multiplying the cost of the entire test suite.
+
+
+## End-to-end workflow example
+
+A complete UI workflow can combine several previously tested behaviors:
+
+```text
+Create test data
+      ↓
+Change one item's state
+      ↓
+Verify the business counter
+      ↓
+Reload the application
+      ↓
+Verify persistence
+      ↓
+Apply a filter
+      ↓
+Verify displayed and absent data
+      ↓
+Restore the complete list
+```
+
+The test should use the Page Object interface:
+
+```python
+todo_app.add_todos(todos)
+todo_checkbox = todo_app.complete_todo(
+    "Review automation results"
+)
+todo_app.page.reload()
+todo_app.open_filter("Completed")
+todo_app.open_filter("All")
+```
+
+Business assertions remain in the test:
+
+```python
+expect(todo_app.todo_items).to_have_count(2)
+expect(todo_checkbox).to_be_checked()
+expect(todo_app.todo_count).to_have_text("1 item left")
+expect(todo_app.page).to_have_url(
+    re.compile(r".*#/completed$")
+)
+```
+
+## UI test execution guide
+
+Run one UI file:
+
+```powershell
+pytest tests/ui/test_file.py -v
+```
+
+Run all UI tests:
+
+```powershell
+pytest -m ui -v
+```
+
+Run UI smoke tests:
+
+```powershell
+pytest -m "ui and smoke" -v
+```
+
+Run the cross-browser selection:
+
+```powershell
+pytest -m cross_browser `
+    --browser chromium `
+    --browser firefox `
+    --browser webkit `
+    -v
+```
+
+Run with a visible browser:
+
+```powershell
+pytest tests/ui/test_file.py --headed -v
+```
+
+Run with slow motion for local investigation:
+
+```powershell
+pytest tests/ui/test_file.py --headed --slowmo 500 -v
+```
+
+Run the complete project:
+
+```powershell
+pytest -v
+```
+
+## UI automation review checklist
+
+Before considering a Playwright test complete, verify:
+
+- the test is independent;
+- technical setup is provided by fixtures;
+- the environment is authorized;
+- locators are accessible and precise;
+- Page Object methods are reused;
+- assertions target the correct objects;
+- asynchronous UI states use Playwright `expect`;
+- no fixed sleep is used;
+- expected and protected data are both verified;
+- failure artifacts are available;
+- the appropriate markers are applied;
+- targeted and complete suites pass.
+
+## Chapter takeaway
+
+Playwright provides reliable browser automation through isolated contexts, accessible locators, automatically retried assertions, diagnostic artifacts, and cross-browser execution.
+
+A maintainable UI framework also requires clear fixtures, protected environments, reusable Page Objects, business-focused assertions, and a risk-based execution strategy.
+
+

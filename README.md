@@ -16,25 +16,25 @@ The objective is to understand not only **how** to automate tests, but also **wh
 
 ## 🛠️ Tech Stack
 
-Current
+### Current
 
 - Python
 - JSON
 - Pytest
-- Pytest Fixtures
-- Pytest Parametrization
-- Pytest Markers
+- Requests
+- API Testing
+- Playwright
+- Page Object Model
 - Git
 - GitHub
-- API Testing
 
-Coming soon
+### Coming Soon
 
-- Playwright
 - GitHub Actions
-- Page Object Model
 - CI/CD
-- Reporting
+- Test Reporting
+- Parallel Execution
+- Secrets Management
 
 ---
 
@@ -85,6 +85,7 @@ qa-automation-learning/
 │       ├── test_cross_browser.py
 │       ├── test_playwright_homepage.py
 │       ├── test_todo_app.py
+│       ├── test_todo_end_to_end.py
 │       ├── test_todo_filters.py
 │       ├── test_todo_page_object.py
 │       └── test_ui_config.py
@@ -131,7 +132,7 @@ These guides are updated as new tools and QA Automation concepts are learned.
 | 2. Pytest Fundamentals | 7–12 | Test discovery, fixtures, parametrization, markers, negative testing and factories | ✅ Completed |
 | 3. API Testing Fundamentals | 13–18 | GET, POST, PUT, PATCH, DELETE and response validation | ✅ Completed |
 | 4. API Test Architecture | 19–32 | Sessions, configuration, environments, mocks, error handling, timeouts, filtering, pagination, authentication, JSON Schema and reusable API clients | ✅ Completed |
-| 5. Playwright Fundamentals | 33–42 | Browser automation, locators, actions, assertions and waiting strategies | ⏳ Planned |
+| 5. Playwright Fundamentals | 33–42 | Browser automation, locators, actions, assertions and waiting strategies | ✅ Completed |
 | 6. UI Test Architecture | 43–52 | Pytest fixtures, test data, Page Object Model and reusable components | ⏳ Planned |
 | 7. Advanced Playwright | 53–59 | Multiple pages, frames, downloads, uploads, network mocking and cross-browser testing | ⏳ Planned |
 | 8. API and UI Integration | 60–64 | API-based setup, UI verification and end-to-end workflows | ⏳ Planned |
@@ -145,20 +146,18 @@ These guides are updated as new tools and QA Automation concepts are learned.
 
 **Chapter 5 — Playwright Fundamentals**
 
-Progress: 9 of 10 chapter days completed
+Status: ✅ Completed
 
-Current topics:
+Validation:
 
-- Accessible locators and web-first assertions
-- UI fixtures and browser isolation
-- Protected test environments
-- Page Object Model architecture
-- UI failure artifacts and Trace Viewer
-- Cross-browser smoke testing
-- Chromium, Firefox, and WebKit
-- Desktop and mobile-sized viewports
-- Browser context configuration
-- Risk-based browser matrices
+- 24 UI tests passing
+- 3 browser engines validated
+- 85 project tests passing
+- Final QCM score: 13/15
+
+Next planned focus:
+
+**Chapter 6 — CI/CD and GitHub Actions**
 
 ---
 

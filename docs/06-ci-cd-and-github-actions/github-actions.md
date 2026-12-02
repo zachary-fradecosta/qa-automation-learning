@@ -190,3 +190,57 @@ The concurrency policy was validated with two manual executions on `main`.
 - The successful run completed in 1 minute and 20 seconds.
 
 
+## Python Compatibility Matrix
+
+The non-UI test job validates the project on multiple Python versions:
+
+```yaml
+strategy:
+  fail-fast: false
+  max-parallel: 2
+  matrix:
+    python-version:
+      - "3.11"
+      - "3.12"
+      - "3.13"
+```
+
+The matrix value configures both the job name and Python installation:
+
+```yaml
+name: Python and API tests (Python ${{ matrix.python-version }})
+
+steps:
+  - name: Set up Python
+    uses: actions/setup-python@v7
+    with:
+      python-version: ${{ matrix.python-version }}
+      cache: "pip"
+      cache-dependency-path: requirements.txt
+```
+
+### Matrix Behavior
+
+The logical `non-ui-tests` job expands into three job executions:
+
+- Python 3.11;
+- Python 3.12;
+- Python 3.13.
+
+`fail-fast: false` allows every Python version to complete even when another version fails.
+
+`max-parallel: 2` limits the matrix to two simultaneous runners.
+
+The Playwright job keeps a controlled configuration using Python 3.13 and Chromium.
+
+Because the UI job uses `needs: non-ui-tests`, it starts only after every Python matrix variation succeeds.
+
+### Combination Risk
+
+Combining three Python versions, three operating systems, and three browsers would create:
+
+`3 × 3 × 3 = 27 jobs`
+
+Pull requests should use a focused compatibility matrix. Broader combinations can be reserved for scheduled workflows or release validation.
+
+

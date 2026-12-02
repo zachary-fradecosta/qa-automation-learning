@@ -245,7 +245,9 @@ Pull requests should use a focused compatibility matrix. Broader combinations ca
 
 ## Pull Request Quality Gates
 
-que main exige une Pull Request ;
-que les quatre checks sont obligatoires ;
-que la branche doit être à jour ;
-qu’aucun bypass n’est configuré.
+- Pull Requests are required for changes targeting main.
+- All three Python matrix checks are required.
+- The Playwright UI check is required.
+- Pull Request branches must be up to date.
+- Force pushes and branch deletion are protected.
+- No bypass actor is configured.

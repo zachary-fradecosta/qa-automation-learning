@@ -243,4 +243,9 @@ Combining three Python versions, three operating systems, and three browsers wou
 
 Pull requests should use a focused compatibility matrix. Broader combinations can be reserved for scheduled workflows or release validation.
 
+## Pull Request Quality Gates
 
+que main exige une Pull Request ;
+que les quatre checks sont obligatoires ;
+que la branche doit être à jour ;
+qu’aucun bypass n’est configuré.

@@ -138,15 +138,14 @@ These guides are updated as new tools and QA Automation concepts are learned.
 | 2. Pytest Fundamentals | 7–12 | Test discovery, fixtures, parametrization, markers, negative testing and factories | ✅ Completed |
 | 3. API Testing Fundamentals | 13–18 | GET, POST, PUT, PATCH, DELETE and response validation | ✅ Completed |
 | 4. API Test Architecture | 19–32 | Sessions, configuration, environments, mocks, error handling, timeouts, filtering, pagination, authentication, JSON Schema and reusable API clients | ✅ Completed |
-| 5. Playwright Fundamentals | 33–42 | Browser automation, locators, actions, assertions and waiting strategies | ✅ Completed |
-| 6. UI Test Architecture | 43–52 | Pytest fixtures, test data, Page Object Model and reusable components | 🟡 In progress |
-| 7. Advanced Playwright | 53–59 | Multiple pages, frames, downloads, uploads, network mocking and cross-browser testing | ⏳ Planned |
-| 8. API and UI Integration | 60–64 | API-based setup, UI verification and end-to-end workflows | ⏳ Planned |
-| 9. Test Reporting | 65–69 | HTML reports, Allure, screenshots, traces and test artifacts | ⏳ Planned |
+| 5. Playwright Fundamentals | 33–42 | Browser automation, locators, fixtures, TodoMVC workflows, Page Object Model, traces, cross-browser testing and end-to-end scenarios | ✅ Completed |
+| 6. CI/CD and GitHub Actions | 43–50 | Automated workflows, staged test jobs, Playwright in CI, runner compatibility, artifacts, caching, matrices and pull request quality gates | 🟡 In progress |
+| 7. Advanced Playwright | 51–58 | Multiple pages, frames, downloads, uploads, storage state, network mocking and advanced browser scenarios | ⏳ Planned |
+| 8. API and UI Integration | 59–64 | API-based test setup, UI verification, shared test data and end-to-end workflows | ⏳ Planned |
+| 9. Test Reporting | 65–69 | JUnit XML, HTML reports, Allure, report publishing and failure evidence | ⏳ Planned |
 | 10. SQL for QA Automation | 70–75 | Queries, filters, joins, aggregations and database validation | ⏳ Planned |
-| 11. Framework Quality | 76–80 | Logging, secrets, linting, formatting, dependencies and flaky-test prevention | ⏳ Planned |
-| 12. CI/CD with GitHub Actions | 81–85 | Automated pipelines, markers, secrets, reports and artifacts | ⏳ Planned |
-| 13. Final Portfolio Project | 86–90 | Complete automation framework, documentation, CI/CD and final review | ⏳ Planned |
+| 11. Framework Quality and Reliability | 76–82 | Logging, secrets, linting, formatting, dependency management, parallel execution and flaky-test prevention | ⏳ Planned |
+| 12. Final Portfolio Project | 83–90 | Complete automation framework, documentation, CI/CD, reporting and final review | ⏳ Planned |
 
 ### Current Focus
 

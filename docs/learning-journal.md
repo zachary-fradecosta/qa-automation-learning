@@ -923,3 +923,33 @@ A CI matrix provides automated compatibility evidence without duplicating workfl
 
 ---
 
+### Day 48 — Pull Request Quality Gates
+
+#### What I learned
+
+- Learned that a successful CI workflow does not automatically protect a branch.
+- Created an active GitHub ruleset targeting the default branch.
+- Required all changes to `main` to use a Pull Request.
+- Configured the three Python matrix jobs as required status checks.
+- Configured the Playwright UI job as a required status check.
+- Required Pull Request branches to be up to date before merging.
+- Blocked branch deletion and force pushes.
+- Applied the ruleset without bypass actors.
+- Diagnosed and removed an obsolete required status check.
+- Learned that workflow dependencies and required status checks have different responsibilities.
+
+#### Validation
+
+- The Pull Request merge button was blocked while required checks were pending.
+- Python 3.11, Python 3.12, Python 3.13, and Playwright checks completed successfully.
+- The obsolete generic Python check was removed from the ruleset.
+- The merge button became available only after all four required checks passed.
+- No conflict with the base branch was detected.
+
+#### Key takeaway
+
+CI checks become real quality gates only when branch rules require them. Each critical layer must be explicitly protected so that an application change cannot be merged while a supported Python version or the UI test suite is failing.
+
+
+---
+

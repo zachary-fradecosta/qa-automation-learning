@@ -243,4 +243,11 @@ Combining three Python versions, three operating systems, and three browsers wou
 
 Pull requests should use a focused compatibility matrix. Broader combinations can be reserved for scheduled workflows or release validation.
 
+## Pull Request Quality Gates
 
+- Pull Requests are required for changes targeting main.
+- All three Python matrix checks are required.
+- The Playwright UI check is required.
+- Pull Request branches must be up to date.
+- Force pushes and branch deletion are protected.
+- No bypass actor is configured.

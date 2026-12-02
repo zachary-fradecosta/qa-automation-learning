@@ -157,17 +157,17 @@ Validation:
 - 61 Python and API tests passing on Python 3.11, 3.12, and 3.13
 - 24 Playwright UI tests passing on Chromium
 - 85 unique project tests passing
-- 2 logical CI stages expanding to 4 job executions
-- Playwright failure artifacts validated
-- Ubuntu runner version pinned for reproducible execution
-- pip dependency cache successfully restored
-- read-only workflow permissions configured
-- obsolete workflow runs automatically cancelled
-- Python matrix limited to 2 simultaneous runners
+- 4 required CI checks protecting `main`
+- Playwright failure artifacts and pip caching validated
+- Pinned runner versions and read-only workflow permissions configured
+- Obsolete workflow runs automatically cancelled
+- Pull Requests required before merging into `main`
+- Branches required to be up to date before merging
+- Branch deletion and force pushes protected without bypass actors
 
 Next planned focus:
 
-**Pull request quality gates and protected branch rules**
+**CI secrets, environment variables, and scheduled workflows**
 
 ---
 

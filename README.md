@@ -27,11 +27,11 @@ The objective is to understand not only **how** to automate tests, but also **wh
 - Page Object Model
 - Git
 - GitHub
+- GitHub Actions
+- CI/CD
 
 ### Coming Soon
 
-- GitHub Actions
-- CI/CD
 - Test Reporting
 - Parallel Execution
 - Secrets Management
@@ -161,10 +161,13 @@ Validation:
 - 2 dependent GitHub Actions jobs configured
 - Playwright failure artifacts validated
 - Ubuntu runner version pinned for reproducible execution
+- pip dependency cache successfully restored
+- read-only workflow permissions configured
+- obsolete workflow runs automatically cancelled
 
 Next planned focus:
 
-**Workflow performance and pull request quality gates**
+**CI test matrices and pull request quality gates**
 
 ---
 

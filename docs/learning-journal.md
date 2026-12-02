@@ -867,3 +867,30 @@ A CI failure is easier to investigate when its evidence survives the temporary r
 
 ---
 
+### Day 46 — CI Caching, Permissions, and Concurrency
+
+#### What I learned
+
+- Enabled the built-in pip cache provided by `actions/setup-python`.
+- Used `requirements.txt` to determine when the dependency cache must be invalidated.
+- Learned that the pip cache stores downloaded packages rather than an installed Python environment.
+- Kept dependency installation commands because every runner starts with a new environment.
+- Applied read-only repository permissions to the workflow.
+- Created a concurrency group based on the workflow name and Git reference.
+- Automatically cancelled obsolete workflow runs when a newer run started for the same branch.
+
+#### Validation
+
+- GitHub Actions successfully restored the pip dependency cache.
+- An obsolete workflow run was cancelled after 12 seconds.
+- GitHub reported that a higher-priority run existed for the same concurrency group.
+- The replacement workflow completed successfully in 1 minute and 20 seconds.
+- Python and API tests completed successfully.
+- Playwright UI tests completed successfully.
+
+#### Key takeaway
+
+A CI pipeline should not only execute tests correctly. It should also use resources efficiently, restrict its permissions, invalidate stale caches, and stop validating commits that are no longer relevant.
+
+---
+

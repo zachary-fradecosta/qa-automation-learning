@@ -130,3 +130,63 @@ The UI job preserves these files after a test failure with:
 
 
 
+## Dependency Caching
+
+The workflow uses the built-in pip cache provided by `actions/setup-python`.
+
+```yaml
+with:
+  python-version: "3.13"
+  cache: "pip"
+  cache-dependency-path: requirements.txt
+```
+
+The cache stores files downloaded by pip. It does not replace dependency installation on a new runner.
+
+The workflow must therefore continue to execute:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+When `requirements.txt` changes, its hash changes and GitHub creates a new cache.
+
+## Minimal Workflow Permissions
+
+The workflow only needs permission to read the repository content:
+
+```yaml
+permissions:
+  contents: read
+```
+
+This follows the principle of least privilege.
+
+## Workflow Concurrency
+
+The workflow prevents obsolete executions from consuming CI resources:
+
+```yaml
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+```
+
+Runs using the same workflow and Git reference belong to the same concurrency group.
+
+When a newer run starts:
+
+1. the older run is cancelled;
+2. the newer run continues;
+3. only the latest code revision is fully validated.
+
+## Concurrency Validation
+
+The concurrency policy was validated with two manual executions on `main`.
+
+- The first run was cancelled after 12 seconds.
+- GitHub reported that a higher-priority request existed.
+- The replacement run completed successfully.
+- The successful run completed in 1 minute and 20 seconds.
+
+

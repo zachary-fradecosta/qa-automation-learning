@@ -138,8 +138,8 @@ These guides are updated as new tools and QA Automation concepts are learned.
 | 3. API Testing Fundamentals | 13–18 | GET, POST, PUT, PATCH, DELETE and response validation | ✅ Completed |
 | 4. API Test Architecture | 19–32 | Sessions, configuration, environments, mocks, error handling, timeouts, filtering, pagination, authentication, JSON Schema and reusable API clients | ✅ Completed |
 | 5. Playwright Fundamentals | 33–42 | Browser automation, locators, fixtures, TodoMVC workflows, Page Object Model, traces, cross-browser testing and end-to-end scenarios | ✅ Completed |
-| 6. CI/CD and GitHub Actions | 43–50 | Automated workflows, staged test jobs, Playwright in CI, runner compatibility, artifacts, caching, matrices and pull request quality gates | 🟡 In progress |
-| 7. Advanced Playwright | 51–58 | Multiple pages, frames, downloads, uploads, storage state, network mocking and advanced browser scenarios | ⏳ Planned |
+| 6. CI/CD and GitHub Actions | 43–50 | Automated workflows, staged test jobs, Playwright in CI, runner compatibility, artifacts, caching, matrices and pull request quality gates | ✅ Completed |
+| 7. Advanced Playwright | 51–58 | Multiple pages, frames, downloads, uploads, storage state, network mocking and advanced browser scenarios | 🟡 In progress |
 | 8. API and UI Integration | 59–64 | API-based test setup, UI verification, shared test data and end-to-end workflows | ⏳ Planned |
 | 9. Test Reporting | 65–69 | JUnit XML, HTML reports, Allure, report publishing and failure evidence | ⏳ Planned |
 | 10. SQL for QA Automation | 70–75 | Queries, filters, joins, aggregations and database validation | ⏳ Planned |
@@ -150,7 +150,7 @@ These guides are updated as new tools and QA Automation concepts are learned.
 
 **Chapter 6 — CI/CD and GitHub Actions**
 
-Status: In progress — Day 49 validated
+Status: Completed
 
 Validation:
 
@@ -158,16 +158,15 @@ Validation:
 - 61 Python and API tests passed on Python 3.12.
 - 61 Python and API tests passed on Python 3.13.
 - 24 Playwright UI tests passed on Chromium.
-- Four required GitHub Actions checks protect the `main` branch.
-- CI environment configuration is provided through GitHub repository variables.
-- The workflow validates required configuration before running UI tests.
-- Playwright receives its target URL through the `UI_BASE_URL` environment variable.
-- Weekday CI execution is scheduled for 07:00 in the `Europe/Paris` timezone.
-- Workflow permissions, caching, concurrency and failure artifacts are configured.
+- Four required CI checks protect the `main` branch.
+- CI caching, concurrency and failure artifacts are configured.
+- Repository variables provide the API and UI environment configuration.
+- Weekday scheduled execution is configured.
+- The chapter assessment was passed with 13 correct answers out of 15, representing 86.7%.
 
 Next planned focus:
 
-**Chapter 6 consolidation and CI/CD knowledge assessment**
+**Chapter 7 — Advanced Playwright**
 
 ---
 

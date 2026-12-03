@@ -251,3 +251,54 @@ Pull requests should use a focused compatibility matrix. Broader combinations ca
 - Pull Request branches must be up to date.
 - Force pushes and branch deletion are protected.
 - No bypass actor is configured.
+
+
+## Repository variables, secrets and scheduled workflows
+
+Non-sensitive configuration should be stored as GitHub repository variables under **Settings → Secrets and variables → Actions → Variables**.
+
+Example repository variables:
+
+| Variable | Example value | Purpose |
+|---|---|---|
+| `QA_ENV` | `test` | Selects the API test environment |
+| `UI_BASE_URL` | `https://demo.playwright.dev` | Selects the UI test environment |
+
+Repository variables can be exposed to the workflow environment:
+
+```yaml
+env:
+  QA_ENV: ${{ vars.QA_ENV }}
+  UI_BASE_URL: ${{ vars.UI_BASE_URL }}
+```
+
+The runner can then access them as regular environment variables:
+
+```yaml
+- name: Validate CI configuration
+  run: |
+    test -n "$QA_ENV"
+    test -n "$UI_BASE_URL"
+```
+
+The configured UI URL can override the local Pytest base URL:
+
+```yaml
+- name: Run Playwright UI tests
+  run: python -m pytest -m ui --browser chromium -v --base-url "$UI_BASE_URL"
+```
+
+Repository variables are appropriate for non-sensitive values. Passwords, access tokens, API keys and private keys must be stored as GitHub Actions secrets and referenced with the `secrets` context.
+
+Scheduled workflows use cron expressions and run from the default branch. The following configuration runs the workflow from Monday to Friday at 07:00 in the `Europe/Paris` timezone:
+
+```yaml
+on:
+  schedule:
+    - cron: "0 7 * * 1-5"
+      timezone: "Europe/Paris"
+```
+
+Secrets are normally unavailable to workflows triggered by pull requests from forks because the proposed code is untrusted. `pull_request_target` must be handled carefully: checking out and executing untrusted pull request code in the base repository context could expose secrets or allow unauthorized actions.
+
+

@@ -150,24 +150,24 @@ These guides are updated as new tools and QA Automation concepts are learned.
 
 **Chapter 6 — CI/CD and GitHub Actions**
 
-Status: 🟡 In Progress
+Status: In progress — Day 49 validated
 
 Validation:
 
-- 61 Python and API tests passing on Python 3.11, 3.12, and 3.13
-- 24 Playwright UI tests passing on Chromium
-- 85 unique project tests passing
-- 4 required CI checks protecting `main`
-- Playwright failure artifacts and pip caching validated
-- Pinned runner versions and read-only workflow permissions configured
-- Obsolete workflow runs automatically cancelled
-- Pull Requests required before merging into `main`
-- Branches required to be up to date before merging
-- Branch deletion and force pushes protected without bypass actors
+- 61 Python and API tests passed on Python 3.11.
+- 61 Python and API tests passed on Python 3.12.
+- 61 Python and API tests passed on Python 3.13.
+- 24 Playwright UI tests passed on Chromium.
+- Four required GitHub Actions checks protect the `main` branch.
+- CI environment configuration is provided through GitHub repository variables.
+- The workflow validates required configuration before running UI tests.
+- Playwright receives its target URL through the `UI_BASE_URL` environment variable.
+- Weekday CI execution is scheduled for 07:00 in the `Europe/Paris` timezone.
+- Workflow permissions, caching, concurrency and failure artifacts are configured.
 
 Next planned focus:
 
-**CI secrets, environment variables, and scheduled workflows**
+**Chapter 6 consolidation and CI/CD knowledge assessment**
 
 ---
 

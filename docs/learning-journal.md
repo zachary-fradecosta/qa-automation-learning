@@ -953,41 +953,47 @@ CI checks become real quality gates only when branch rules require them. Each cr
 
 ---
 
-## Day 49 — CI environment configuration and scheduled workflows
+## Day 50 — CI/CD and GitHub Actions consolidation
 
-### What I learned
+### Chapter review
 
-- Repository variables store non-sensitive configuration outside the workflow file.
-- GitHub Actions variables are accessed with the `vars` context.
-- Workflow-level `env` values are available to every job and step.
-- Secrets should only be used for sensitive information such as tokens, passwords and private keys.
-- Required configuration can be checked before running the test suite.
-- Scheduled workflows run from the default branch.
-- Fork pull requests do not normally receive repository secrets because their code is not trusted.
-- `pull_request_target` can be dangerous when untrusted pull request code is executed with access to the base repository context.
+I reviewed the complete CI pipeline built during Chapter 6:
 
-### What I implemented
+- GitHub Actions workflow triggers;
+- workflows, jobs and steps;
+- Python version matrices;
+- job dependencies;
+- dependency caching;
+- concurrency control;
+- Playwright failure artifacts;
+- repository variables and secrets;
+- scheduled workflows;
+- protected branches and required status checks.
 
-- Added the `QA_ENV` repository variable with the value `test`.
-- Added the `UI_BASE_URL` repository variable with the TodoMVC environment URL.
-- Exposed both repository variables as workflow environment variables.
-- Added a CI configuration validation step.
-- Passed the configured base URL to Playwright through the command line.
-- Scheduled the workflow from Monday to Friday at 07:00 in the `Europe/Paris` timezone.
+### Assessment result
 
-### Validation
+- Score: 13/15
+- Percentage: 86.7%
+- Result: Passed
 
-- Python 3.11: 61 tests passed.
-- Python 3.12: 61 tests passed.
-- Python 3.13: 61 tests passed.
-- Playwright UI: 24 tests passed.
-- The CI configuration validation step passed.
-- The workflow received `QA_ENV=test`.
-- The workflow received `UI_BASE_URL=https://demo.playwright.dev`.
+### Strengths
 
-### Point to improve
+- Understanding the purpose of continuous integration.
+- Reading matrix and job dependency configurations.
+- Distinguishing caches from test artifacts.
+- Understanding how required checks protect the main branch.
+- Diagnosing workflow failures from jobs, steps and artifacts.
 
-Continue learning the security differences between repository variables, secrets, `pull_request` and `pull_request_target`.
+### Points to consolidate
+
+- Identifying every event configured to trigger a workflow.
+- Understanding why secrets are protected from untrusted fork pull requests.
+
+### Chapter outcome
+
+Chapter 6 — CI/CD and GitHub Actions is complete.
+
+The next chapter will focus on advanced Playwright techniques.
 
 ---
 

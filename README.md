@@ -123,7 +123,8 @@ The `docs/` folder contains practical reference guides for the technologies and 
 - [API Response Validation Guide](docs/03-api-testing-fundamentals/api-response-validation.md)
 - [API Test Architecture Guide](docs/04-api-test-architecture/api-test-architecture.md)
 - [Playwright Fundamentals](docs/05-playwright-fundamentals/playwright.md)
-- [CI/CD and GitHub Actions](docs/06-ci-cd-and-github-actions/github-actions.md) 
+- [CI/CD and GitHub Actions](docs/06-ci-cd-and-github-actions/github-actions.md)
+- [Advanced Playwright](docs/07-advanced-playwright/advanced-playwright.md)
 
 These guides are updated as new tools and QA Automation concepts are learned.
 
@@ -148,25 +149,25 @@ These guides are updated as new tools and QA Automation concepts are learned.
 
 ### Current Focus
 
-**Chapter 6 — CI/CD and GitHub Actions**
+**Chapter 7 — Advanced Playwright**
 
-Status: Completed
+Status: In progress — Day 51 validated
 
 Validation:
 
-- 61 Python and API tests passed on Python 3.11.
-- 61 Python and API tests passed on Python 3.12.
-- 61 Python and API tests passed on Python 3.13.
-- 24 Playwright UI tests passed on Chromium.
-- Four required CI checks protect the `main` branch.
-- CI caching, concurrency and failure artifacts are configured.
-- Repository variables provide the API and UI environment configuration.
-- Weekday scheduled execution is configured.
-- The chapter assessment was passed with 13 correct answers out of 15, representing 86.7%.
+- 61 Python and API tests passed.
+- 29 Playwright UI tests passed.
+- 90 tests passed in the complete test suite.
+- Pages in the same browser context share TodoMVC local storage.
+- Separate browser contexts keep application data isolated.
+- Cookies remain isolated between user sessions.
+- Browser storage state can be captured and restored.
+- Multi-user browser scenarios use independent contexts.
+- Manually created contexts are closed reliably after execution.
 
 Next planned focus:
 
-**Chapter 7 — Advanced Playwright**
+**Network interception and API response mocking with Playwright**
 
 ---
 

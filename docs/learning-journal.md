@@ -997,3 +997,38 @@ The next chapter will focus on advanced Playwright techniques.
 
 ---
 
+## Day 51 — Playwright browser context isolation
+
+### What I learned
+
+- A browser can contain several independent browser contexts.
+- A browser context can contain several pages.
+- Pages in the same context share cookies and local storage.
+- Separate contexts represent independent user sessions.
+- The Playwright `page` fixture already uses an isolated context for each test.
+- Manually created browser contexts must be closed.
+- Storage state can capture cookies and local storage.
+- A new context can be initialized with an existing storage state.
+- Playwright web-first assertions should be preferred over immediate Boolean checks.
+
+### What I implemented
+
+- Tested local storage sharing between two pages in the same context.
+- Verified TodoMVC data isolation between separate contexts.
+- Verified cookie isolation between browser contexts.
+- Captured and restored TodoMVC data with `storage_state`.
+- Created a multi-user scenario for Alice and Bob.
+- Guaranteed context cleanup with `try` and `finally`.
+
+### Validation
+
+- Browser context tests: 5 passed.
+- Playwright UI tests: 29 passed.
+- Complete test suite: 90 passed.
+
+### Point to remember
+
+Assertion methods such as `to_have_count()` belong to the result of `expect(locator)`, not directly to the locator.
+
+---
+

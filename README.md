@@ -151,23 +151,24 @@ These guides are updated as new tools and QA Automation concepts are learned.
 
 **Chapter 7 — Advanced Playwright**
 
-Status: In progress — Day 51 validated
+Status: In progress — Day 52 validated
 
 Validation:
 
 - 61 Python and API tests passed.
-- 29 Playwright UI tests passed.
-- 90 tests passed in the complete test suite.
-- Pages in the same browser context share TodoMVC local storage.
-- Separate browser contexts keep application data isolated.
-- Cookies remain isolated between user sessions.
+- 34 Playwright UI tests passed.
+- 95 tests passed in the complete test suite.
+- Browser contexts provide isolated user sessions.
 - Browser storage state can be captured and restored.
-- Multi-user browser scenarios use independent contexts.
-- Manually created contexts are closed reliably after execution.
+- Real network responses can be observed with `expect_response`.
+- API responses can be replaced with deterministic mock data.
+- HTTP server errors can be simulated without changing the backend.
+- Real API responses can be fetched, modified and returned to the UI.
+- Network assertions and UI assertions validate different layers of behavior.
 
 Next planned focus:
 
-**Network interception and API response mocking with Playwright**
+**Reusable authentication with Playwright storage state**
 
 ---
 

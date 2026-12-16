@@ -1070,3 +1070,42 @@ Assertion methods such as `to_have_count()` belong to the result of `expect(loca
 
 ---
 
+## Day 52 — Playwright network interception and API mocking
+
+### What I learned
+
+- `expect_response()` observes a network response triggered by a browser action.
+- Network waiting must be prepared before the request is triggered.
+- `page.route()` intercepts requests matching a URL.
+- `route.fulfill()` returns a controlled response without using the real backend data.
+- HTTP error responses can be simulated with custom status codes.
+- `route.fetch()` calls the real backend before its response is modified.
+- Network assertions and UI assertions validate different behavior.
+- An unresolved route remains pending and normally causes a timeout.
+- Mocked UI tests do not replace integration or backend tests.
+
+### What I implemented
+
+- Observed the real fruit API response.
+- Replaced the fruit API response with deterministic mock data.
+- Verified that mocked data was rendered by the interface.
+- Simulated an HTTP 500 response.
+- Fetched and patched a real API response.
+- Previewed unreleased fruits without changing the backend.
+- Applied a test-specific HTTPS configuration for a corporate certificate issue.
+
+### Validation
+
+- Network mocking tests: 5 passed.
+- Playwright UI tests: 34 passed.
+- Complete test suite: 95 passed.
+
+### Points to remember
+
+- Register routes before navigation.
+- Match the endpoint actually called by the application.
+- Use `route.fetch()` inside the route handler when modifying the intercepted response.
+- Keep `ignore_https_errors` limited to tests where it is justified.
+
+---
+

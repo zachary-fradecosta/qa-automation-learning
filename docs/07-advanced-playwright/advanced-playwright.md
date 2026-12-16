@@ -118,3 +118,134 @@ assert locator.is_visible()
 ```
 
 Playwright assertions retry until the expected condition is met or the assertion timeout expires.
+
+
+## Network interception and API mocking
+
+Playwright can observe, intercept, replace and modify HTTP requests made by the browser.
+
+### Observing a response
+
+Use `expect_response()` before the action that triggers the network request:
+
+```python
+with page.expect_response(api_url) as response_info:
+    page.goto(application_url)
+
+response = response_info.value
+
+assert response.status == 200
+assert response.request.method == "GET"
+```
+
+The waiting mechanism must be prepared before the request is triggered.
+
+### Intercepting a request
+
+Register a route before navigating to the page:
+
+```python
+page.route(api_url, handler)
+page.goto(application_url)
+```
+
+Every intercepted route must receive a decision:
+
+| Method | Behavior |
+|---|---|
+| `route.continue_()` | Sends the request to the real server |
+| `route.fulfill()` | Returns a controlled response |
+| `route.abort()` | Simulates a network failure |
+| `route.fetch()` | Calls the real server and returns its response |
+| `route.fallback()` | Passes the request to another matching handler |
+
+A route that receives no decision remains pending and normally causes a timeout.
+
+### Returning mock JSON
+
+```python
+def handle_fruits(route: Route):
+    route.fulfill(
+        status=200,
+        json=[
+            {
+                "id": 501,
+                "name": "Dragonfruit",
+            }
+        ],
+    )
+```
+
+A complete mock makes the UI test deterministic and prevents the real backend response from controlling the test data.
+
+### Simulating an HTTP error
+
+```python
+route.fulfill(
+    status=500,
+    json={
+        "detail": "Mock server error",
+    },
+)
+```
+
+An HTTP error response is different from `route.abort()`. A status such as `500` is still a valid HTTP response, while an aborted request simulates a network-level failure.
+
+### Modifying a real response
+
+```python
+def handle_fruits(route: Route):
+    original_response = route.fetch()
+    patched_data = original_response.json()
+
+    patched_data.append(
+        {
+            "id": 999,
+            "name": "QA Orange",
+        }
+    )
+
+    route.fulfill(
+        response=original_response,
+        json=patched_data,
+    )
+```
+
+This strategy still contacts the real backend, then modifies its response before the browser receives it.
+
+### Network and UI assertions
+
+A network assertion verifies the intercepted response:
+
+```python
+assert response.status == 200
+assert response.json() == expected_payload
+```
+
+A Playwright assertion verifies that the interface used the response:
+
+```python
+expect(
+    page.get_by_text("Dragonfruit", exact=True)
+).to_be_visible()
+```
+
+Both assertions provide complementary evidence.
+
+### TLS errors with `route.fetch()`
+
+In environments that intercept HTTPS traffic, `route.fetch()` may reject the certificate chain.
+
+A test-specific context option can be used when the external test environment is trusted:
+
+```python
+@pytest.mark.browser_context_args(
+    ignore_https_errors=True
+)
+```
+
+This option should not be enabled globally because it could hide a genuine certificate defect.
+
+### Testing limitation
+
+A mocked UI test proves that the frontend handles controlled API data. It does not prove that the real backend returns that data or that the complete integration works.

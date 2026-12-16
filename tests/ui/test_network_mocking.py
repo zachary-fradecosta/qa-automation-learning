@@ -1,6 +1,6 @@
 import pytest
 from playwright.sync_api import Page, Route, expect
-from websockets import route
+
 
 
 @pytest.mark.ui

@@ -7,3 +7,6 @@ __pycache__/
 
 # Playwright test artifacts
 test-results/
+
+# Playwright authentication state
+playwright/.auth/

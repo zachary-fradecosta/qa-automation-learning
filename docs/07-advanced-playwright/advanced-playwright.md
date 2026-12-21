@@ -249,3 +249,121 @@ This option should not be enabled globally because it could hide a genuine certi
 ### Testing limitation
 
 A mocked UI test proves that the frontend handles controlled API data. It does not prove that the real backend returns that data or that the complete integration works.
+
+
+## Reusable authentication state
+
+Playwright can capture browser authentication data and restore it in a new browser context.
+
+Authentication state may contain:
+
+- cookies;
+- local storage;
+- IndexedDB;
+- other browser credentials supported by the application.
+
+### Saving storage state
+
+```python
+state_path = temporary_directory / "user.json"
+
+context.storage_state(path=state_path)
+```
+
+A real authentication state file may contain sensitive tokens or cookies. It must not be committed to the repository.
+
+```gitignore
+playwright/.auth/
+```
+
+### Restoring storage state
+
+```python
+context = browser.new_context(
+    storage_state=state_path
+)
+```
+
+The new context starts with the captured cookies and local storage while remaining independent from the original context.
+
+### Session-scoped state fixture
+
+A session-scoped fixture can prepare authentication once:
+
+```python
+@pytest.fixture(scope="session")
+def authenticated_storage_state(
+    browser,
+    base_url,
+    tmp_path_factory,
+):
+    auth_directory = tmp_path_factory.mktemp("auth")
+    state_path = auth_directory / "user.json"
+
+    context = browser.new_context()
+
+    try:
+        # Prepare the authenticated state.
+        context.storage_state(path=state_path)
+    finally:
+        context.close()
+
+    return state_path
+```
+
+`tmp_path_factory` is appropriate for session-scoped fixtures because it creates temporary paths that can be shared during the test session without writing sensitive state into the repository.
+
+### Function-scoped authenticated page
+
+A separate fixture should create a fresh context for every test:
+
+```python
+@pytest.fixture
+def authenticated_page(
+    browser,
+    authenticated_storage_state,
+):
+    context = browser.new_context(
+        storage_state=authenticated_storage_state
+    )
+
+    try:
+        page = context.new_page()
+        yield page
+    finally:
+        context.close()
+```
+
+The storage snapshot is reused, but the live browser context is not shared.
+
+### Authentication and anonymity
+
+A fresh context created without `storage_state` must not inherit authentication cookies or local storage:
+
+```python
+anonymous_context = browser.new_context()
+```
+
+Negative authentication tests should verify that session information is absent from anonymous contexts.
+
+### Browser isolation versus server isolation
+
+Separate browser contexts isolate client-side state. They do not isolate data stored by the backend.
+
+If several tests use the same authenticated account and modify server-side data, they can still interfere with each other. Parallel tests may require unique accounts, unique test data or controlled cleanup.
+
+### External response timeouts
+
+Tests that depend on a real external service may occasionally respond more slowly than mocked tests.
+
+Use a targeted timeout only for the affected operation:
+
+```python
+with page.expect_response(
+    api_url,
+    timeout=60_000,
+) as response_info:
+    page.goto(application_url)
+```
+
+Avoid changing the global timeout to hide one external dependency.

@@ -11,7 +11,7 @@ def test_fruit_page_receives_successful_api_response(page: Page, base_url):
         f"{base_url.rstrip('/')}/api-mocking/api/v1/fruits"
     )
 
-    with page.expect_response(fruits_api_url) as response_info:
+    with page.expect_response(fruits_api_url, timeout=60_000) as response_info:
         page.goto(api_mocking_url)
 
     response = response_info.value
@@ -35,7 +35,7 @@ def test_fruit_page_renders_mocked_api_response(page: Page, base_url):
         status=200,
         json=mock_fruits,
     ))
-    with page.expect_response(fruits_api_url) as response_info:
+    with page.expect_response(fruits_api_url, timeout=60_000) as response_info:
         page.goto(api_mocking_url)
 
     response = response_info.value
@@ -54,7 +54,7 @@ def test_fruit_api_can_return_server_error(page: Page, base_url):
         status=500,
         json={"detail": "Mock server error"},
     ))
-    with page.expect_response(fruits_api_url) as response_info:
+    with page.expect_response(fruits_api_url, timeout=60_000) as response_info:
         page.goto(api_mocking_url)
 
     response = response_info.value
@@ -87,7 +87,7 @@ def test_fruit_page_renders_patched_api_response(page: Page, base_url):
     fruits_api_url = f"{base_url.rstrip('/')}/api-mocking/api/v1/fruits"
 
     page.route(fruits_api_url, handle_fruits)
-    with page.expect_response(fruits_api_url) as response_info:
+    with page.expect_response(fruits_api_url, timeout=60_000) as response_info:
         page.goto(api_mocking_url)
 
     response = response_info.value
@@ -113,7 +113,7 @@ def test_unreleased_fruits_can_be_previewed(page: Page, base_url):
         status=200,
         json=mock_unreleased_fruits,
     ))
-    with page.expect_response(fruits_api_url) as response_info:
+    with page.expect_response(fruits_api_url, timeout=60_000) as response_info:
         page.goto(api_mocking_url)
 
     response = response_info.value
